@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  vulnerable-app:
+    build: ./vulnerable-app
+    container_name: idor_vulnerable_app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./vulnerable-app/data:/app/data
+    environment:
+      - FLASK_ENV=development
+      - SECRET_KEY=verysecretkey_for_demo_only
+    networks:
+      - idor-net
+
+  attacker:
+    build: ./attacker-box
+    container_name: idor_attacker
+    stdin_open: true
+    tty: true
+    networks:
+      - idor-net
+
+networks:
+  idor-net:
+    driver: bridge

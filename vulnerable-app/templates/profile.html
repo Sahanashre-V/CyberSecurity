@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Profile - {{ user['username'] }}</title>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <h1>Profile: {{ user['username'] }}</h1>
+    <p><strong>ID:</strong> {{ user['id'] }}</p>
+    <p><strong>Email:</strong> {{ user['email'] }}</p>
+    <p><strong>Phone:</strong> {{ user['phone'] }}</p>
+    <p><strong>Address:</strong> {{ user['address'] }}</p>
+
+    <hr/>
+    <p><a href="/logout">Logout</a></p>
+    <p>To demonstrate IDOR, while logged in as one user, change the URL query parameter <code>?id=...</code> to another user's id (e.g., 2) and observe unauthorized profile access.</p>
+  </body>
+</html>
